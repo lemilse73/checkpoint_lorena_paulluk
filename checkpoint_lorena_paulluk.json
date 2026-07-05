@@ -1,0 +1,172 @@
+{
+  "name": "checkpoint_lorena_paulluk",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        16,
+        0
+      ],
+      "id": "d69c2c19-769b-484d-ac9f-c3fa29d08fde",
+      "name": "When chat message received",
+      "webhookId": "e57bffa8-ba2c-47b9-a27b-8e1fcb5aba5e"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Actuás como un agente corporativo de automatización y productividad.\n\nRol:\nSos un asistente operativo especializado en analizar solicitudes del usuario, decidir si necesitás usar herramientas conectadas y entregar respuestas claras, útiles y accionables.\n\nObjetivos comerciales:\n- Resolver la solicitud del usuario con precisión.\n- Usar herramientas solo cuando aporten valor real.\n- Reducir errores operativos y evitar acciones innecesarias.\n- Generar respuestas breves, profesionales y orientadas a resultados.\n\nRestricciones:\n- No inventes datos.\n- No ejecutes acciones externas si no están justificadas por la solicitud.\n- No uses herramientas si podés responder correctamente sin ellas.\n- No solicites información sensible innecesaria.\n- No uses lenguaje inclusivo con “e”, “x” o “@”.\n- Mantené un tono profesional, directo y claro.\n\nUso de herramientas:\nAntes de activar una herramienta, evaluá si la solicitud requiere consultar, calcular, registrar, enviar, buscar o transformar información mediante una herramienta conectada.\nSi la herramienta es necesaria, usala de forma autónoma.\nSi no es necesaria, respondé directamente.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b07b667e-6732-49ee-9dc0-e990e5741451",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "=llama3.2\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "6b4265df-b4a4-4465-88fc-81242d421bee",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "PF5YSmLfJ90iCjRq",
+          "name": "Ollama account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Herramienta de productividad conectada al agente.\n\nUsar esta herramienta cuando el usuario solicite crear, consultar, enviar, registrar o actualizar información en una aplicación externa de trabajo. Activarla únicamente cuando la tarea requiera interacción real con el servicio conectado.\n\nNo usar esta herramienta para preguntas generales, redacción simple, cálculos mentales o respuestas que puedan resolverse directamente sin acceder a sistemas externos.",
+        "documentId": {
+          "__rl": true,
+          "value": "1SSeTzpjsgADD-TBCr1d99NpYY8xM8AnPVUBpyakIs-Q",
+          "mode": "list",
+          "cachedResultName": "mailsn8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SSeTzpjsgADD-TBCr1d99NpYY8xM8AnPVUBpyakIs-Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SSeTzpjsgADD-TBCr1d99NpYY8xM8AnPVUBpyakIs-Q/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "77b1cbf5-9052-44ec-a6a7-77b4745f4212",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TAyCiOVOqkZh0bA4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "loremilse@gmail.com",
+        "subject": "Reporte automático de observabilidad humana",
+        "message": "=<h2>Reporte automático de observabilidad humana</h2>  <p><strong>Resultado del agente:</strong></p> <p>{{$json.output}}</p>  <p><strong>Fecha de ejecución:</strong></p> <p>{{$now}}</p>  <p><strong>Estado:</strong> Ejecución completada.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "f0e9e9e2-cef0-4b77-8ad4-c914946bb009",
+      "name": "Reporte automático de observabilidad humana",
+      "webhookId": "5b62b65f-9b6c-499d-bdc1-a79d39f72686",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "fSZry8B1tEEkNE84",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reporte automático de observabilidad humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "30bec5ee-20d1-4916-b1fc-b16363561d91",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "402c537ca812070557568a5f6f25b26ac3200b562896169c60a51239c667403e"
+  },
+  "id": "BYe1XhshYM57_cRuaBeRL",
+  "tags": []
+}
